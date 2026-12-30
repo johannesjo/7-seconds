@@ -169,13 +169,13 @@
     #prompt-screen .title-num { color: var(--color-btn-green-text); }
     /* Menu entrance: a quick staggered rise each time the menu is shown */
     @keyframes menu-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    #prompt-screen.active > h1, #prompt-screen.active > .tagline, #prompt-screen.active .menu > *, #prompt-screen.active > .menu-footer { animation: menu-rise 0.32s ease-out backwards; }
+    #prompt-screen.active > h1, #prompt-screen.active > .tagline, #prompt-screen.active .menu > *, #prompt-screen.active > .menu-footer, #prompt-screen.active > .menu-link { animation: menu-rise 0.32s ease-out backwards; }
     #prompt-screen.active > .tagline { animation-delay: 0.04s; }
     #prompt-screen.active .menu > :nth-child(1) { animation-delay: 0.08s; }
     #prompt-screen.active .menu > :nth-child(2) { animation-delay: 0.12s; }
     #prompt-screen.active .menu > :nth-child(3) { animation-delay: 0.16s; }
     #prompt-screen.active .menu > :nth-child(4) { animation-delay: 0.2s; }
-    #prompt-screen.active > .menu-footer { animation-delay: 0.24s; }
+    #prompt-screen.active > .menu-footer, #prompt-screen.active > .menu-link { animation-delay: 0.24s; }
     .menu { display: flex; flex-direction: column; gap: 20px; width: min(340px, 100%); }
     .menu-group { display: flex; flex-direction: column; gap: 12px; }
     .menu-heading {
@@ -249,6 +249,7 @@
     .menu-footer::before { content: ''; order: 1; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.35; }
     .menu-footer > :last-child { order: 2; }
     .menu-link { min-height: 44px; padding: 8px 6px; font: inherit; font-size: 14px; color: var(--color-text); background: none; border: 0; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; cursor: pointer; opacity: 0.75; -webkit-tap-highlight-color: transparent; transition: opacity 0.15s; }
+    .menu-footer + .menu-link { display: flex; align-items: center; margin-top: -20px; }
     .menu-link:hover, .menu-link:focus-visible { opacity: 1; text-decoration-color: currentColor; }
     .difficulty-list { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
     #difficulty-screen .difficulty-option { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; min-height: 72px; padding: 14px 52px 14px 18px; text-align: left; border-width: 1.5px; border-radius: 10px; box-shadow: 0 2px 0 var(--color-btn-border); -webkit-tap-highlight-color: transparent; transition: background 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.1s; }
@@ -995,6 +996,7 @@
       <button type="button" id="tutorial-btn" class="menu-link">How to play</button>
       <button type="button" id="settings-btn" class="menu-link" aria-haspopup="dialog">Settings</button>
     </div>
+    <a id="more-games-link" class="menu-link" href="https://johannesjo.github.io/lances-down/?from=7-seconds" target="_blank" rel="noopener">More games: Lances Down</a>
   </div>
 
   <div id="difficulty-screen" role="dialog" aria-modal="true" aria-labelledby="difficulty-title">
