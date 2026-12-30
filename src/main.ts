@@ -121,6 +121,11 @@ const pixiContainer = document.getElementById('pixi-container')!;
 if (Capacitor.getPlatform() === 'android' && matchMedia('(pointer: coarse)').matches) {
   document.documentElement.classList.add('edge-guard');
 }
+if (Capacitor.getPlatform() === 'android') {
+  // The app only leaves its web view for another host, and Lances Down's web address is on this game's own.
+  (document.getElementById('more-games-link') as HTMLAnchorElement).href =
+    'https://play.google.com/store/apps/details?id=de.thefrontend.lancesdown';
+}
 
 const ctfAiBtn = document.getElementById('ctf-ai-btn')!;
 const ctfPvpBtn = document.getElementById('ctf-pvp-btn')!;
